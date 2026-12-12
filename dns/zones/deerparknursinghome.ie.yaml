@@ -1,34 +1,19 @@
 ---
 # Desired state for deerparknursinghome.ie.
-#
-# Currently mirrors the live register365 DNS records (captured 12 Dec 2026).
-# Only the TTLs and values below are managed. NS records are managed by the
-# registrar/Cloudflare and are deliberately left out.
-#
-# Current registrar nameservers (register365):
-#   ns0.reg365.net
-#   ns1.reg365.net
-#   ns2.reg365.net
-#
-# CUTOVER: when ready, change the apex A records to the GitHub Pages IPs
-# (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and
-# www to a CNAME pointing at earthwiseireland.github.io. Do this in its own
-# reviewed PR, then add www.deerparknursinghome.ie as the custom domain in
-# GitHub Pages and switch nameservers at register365 to Cloudflare.
-#
-# TODO: after adding deerparknursinghome.ie to Cloudflare, compare Cloudflare's
-# imported records against this file (and check register365 DNS panel for any
-# subdomains, MX, SPF/DKIM/DMARC, or verification TXT records) before running
-# octodns-sync --doit.
+# No email on this domain. Apex and www point at GitHub Pages.
+# Canonical host is www (deerparknursinghome.com redirects there).
+# Future DNS changes go through a push to main and dns-production approval.
 
 '':
-  ttl: 86400
+  ttl: 3600
   type: A
   values:
-    - 35.214.251.45
+    - 185.199.108.153
+    - 185.199.109.153
+    - 185.199.110.153
+    - 185.199.111.153
 
 www:
-  ttl: 86400
-  type: A
-  values:
-    - 35.214.251.45
+  ttl: 3600
+  type: CNAME
+  value: earthwiseireland.github.io.
